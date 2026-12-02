@@ -32,7 +32,7 @@ Extract:
 
 ### STEP 2: Fetch Groups
 
-Call `mcp__happenstance__get-groups` to list available groups.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-groups` to list available groups.
 
 Present to user for selection:
 ```
@@ -48,7 +48,7 @@ If user already specified groups, skip this prompt.
 
 ### STEP 3: Credit Check
 
-Call `mcp__happenstance__get-credits`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-credits`.
 
 Calculate cost: 2 * number_of_groups.
 
@@ -59,7 +59,7 @@ You currently have [balance] credits. Proceed?
 
 ### STEP 4: Search Each Group
 
-For each selected group, call `mcp__happenstance__search-network` with:
+For each selected group, call `mcp__plugin_happenstance-navigator_happenstance__search-network` with:
 - `query`: the search query
 - `includeFriends`: false (search within group only)
 - `includeConnections`: false
@@ -69,7 +69,7 @@ Launch all searches before polling (they run concurrently on the server).
 
 ### STEP 5: Poll All Searches
 
-Poll `mcp__happenstance__get-search-results` for each search ID, cycling through them every 5-10 seconds until all are complete.
+Poll `mcp__plugin_happenstance-navigator_happenstance__get-search-results` for each search ID, cycling through them every 5-10 seconds until all are complete.
 
 ### STEP 6: Cross-Reference and Analyze
 

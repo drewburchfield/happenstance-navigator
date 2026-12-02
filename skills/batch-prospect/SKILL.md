@@ -40,7 +40,7 @@ Extract:
 
 ### STEP 2: Credit Check and Cost Estimate
 
-Call `mcp__happenstance__get-credits`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-credits`.
 
 Present worst-case cost:
 ```
@@ -56,7 +56,7 @@ I'll confirm with you after each find-more round. Proceed with the initial searc
 
 ### STEP 3: Initial Search
 
-Call `mcp__happenstance__search-network` with:
+Call `mcp__plugin_happenstance-navigator_happenstance__search-network` with:
 - `query`: the search query
 - `includeFriends`: true (unless specified)
 - `includeConnections`: true (unless specified)
@@ -64,7 +64,7 @@ Call `mcp__happenstance__search-network` with:
 
 ### STEP 4: Poll Initial Results
 
-Poll `mcp__happenstance__get-search-results` until complete.
+Poll `mcp__plugin_happenstance-navigator_happenstance__get-search-results` until complete.
 
 Accumulate results into a running list.
 
@@ -83,8 +83,8 @@ If `has_more` is true and rounds remaining > 0:
 ```
 
 If user confirms:
-1. Call `mcp__happenstance__find-more-results` with the search ID
-2. Poll `mcp__happenstance__get-search-results` with the returned page_id
+1. Call `mcp__plugin_happenstance-navigator_happenstance__find-more-results` with the search ID
+2. Poll `mcp__plugin_happenstance-navigator_happenstance__get-search-results` with the returned page_id
 3. Append new results to the accumulated list
 4. Decrement rounds remaining
 5. Report progress and repeat

@@ -32,7 +32,7 @@ Extract from the user's request:
 
 ### STEP 2: Credit Check
 
-Call `mcp__happenstance__get-credits`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-credits`.
 
 Calculate required credits: `2 + N` (where N is the number to research).
 
@@ -48,7 +48,7 @@ If insufficient credits, inform the user and stop.
 
 ### STEP 3: Search Network
 
-Call `mcp__happenstance__search-network` with:
+Call `mcp__plugin_happenstance-navigator_happenstance__search-network` with:
 - `query`: the search query
 - `includeFriends`: true (unless user specified otherwise)
 - `includeConnections`: true (unless user specified otherwise)
@@ -63,7 +63,7 @@ SEARCH_ID=$(echo "$RESULT" | jq -r '.id')
 
 ### STEP 4: Poll for Search Results
 
-Call `mcp__happenstance__get-search-results` every 5-10 seconds until status is `COMPLETED`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-search-results` every 5-10 seconds until status is `COMPLETED`.
 
 ### STEP 5: Present Top N for Selection
 
@@ -94,7 +94,7 @@ Wait for user confirmation. They can:
 
 ### STEP 6: Research Selected People
 
-For each selected person, call `mcp__happenstance__research-person` with their description (name + title + company + any social handles from search results).
+For each selected person, call `mcp__plugin_happenstance-navigator_happenstance__research-person` with their description (name + title + company + any social handles from search results).
 
 **Fallback:**
 ```bash
@@ -105,7 +105,7 @@ RESEARCH_ID=$(echo "$RESULT" | jq -r '.id')
 
 ### STEP 7: Poll for Research Results
 
-Poll `mcp__happenstance__get-research-results` for each research ID every 5-10 seconds until all are complete.
+Poll `mcp__plugin_happenstance-navigator_happenstance__get-research-results` for each research ID every 5-10 seconds until all are complete.
 
 ### STEP 8: Combined Briefing
 

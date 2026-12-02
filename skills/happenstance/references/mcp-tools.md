@@ -1,6 +1,6 @@
 # Happenstance MCP Tools Reference
 
-The Happenstance MCP server exposes 7 tools via HTTP transport at `https://happenstance.ai/mcp`. When the plugin is enabled, these tools are available to Claude as `mcp__happenstance__<tool-name>`.
+The Happenstance MCP server exposes 7 tools via HTTP transport at `https://happenstance.ai/mcp`. When the plugin is enabled, these tools are available to Claude as `mcp__plugin_happenstance-navigator_happenstance__<tool-name>`.
 
 ## Authentication
 
@@ -15,13 +15,13 @@ The `.mcp.json` uses bare HTTP transport (no static auth headers). The REST API 
 
 | MCP Tool Name | API Endpoint | Credits | Async? |
 |---|---|---|---|
-| `mcp__happenstance__search-network` | POST /search | 2 | Yes, returns search ID |
-| `mcp__happenstance__get-search-results` | GET /search/{id} | 0 | Poll until status != RUNNING |
-| `mcp__happenstance__find-more-results` | POST /search/{id}/find-more | 2 | Returns page_id, poll with get-search-results |
-| `mcp__happenstance__research-person` | POST /research | 1 | Yes, returns research ID |
-| `mcp__happenstance__get-research-results` | GET /research/{id} | 0 | Poll until status != RUNNING |
-| `mcp__happenstance__get-groups` | GET /groups | 0 | No |
-| `mcp__happenstance__get-credits` | GET /usage | 0 | No |
+| `mcp__plugin_happenstance-navigator_happenstance__search-network` | POST /search | 2 | Yes, returns search ID |
+| `mcp__plugin_happenstance-navigator_happenstance__get-search-results` | GET /search/{id} | 0 | Poll until status != RUNNING |
+| `mcp__plugin_happenstance-navigator_happenstance__find-more-results` | POST /search/{id}/find-more | 2 | Returns page_id, poll with get-search-results |
+| `mcp__plugin_happenstance-navigator_happenstance__research-person` | POST /research | 1 | Yes, returns research ID |
+| `mcp__plugin_happenstance-navigator_happenstance__get-research-results` | GET /research/{id} | 0 | Poll until status != RUNNING |
+| `mcp__plugin_happenstance-navigator_happenstance__get-groups` | GET /groups | 0 | No |
+| `mcp__plugin_happenstance-navigator_happenstance__get-credits` | GET /usage | 0 | No |
 
 ## Tool Parameters
 

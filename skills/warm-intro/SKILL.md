@@ -32,7 +32,7 @@ Extract:
 
 ### STEP 2: Credit Check
 
-Call `mcp__happenstance__get-credits`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-credits`.
 
 Present cost:
 ```
@@ -43,7 +43,7 @@ You currently have [balance] credits. Proceed?
 
 ### STEP 3: Search Network with Mutual Focus
 
-Call `mcp__happenstance__search-network` with:
+Call `mcp__plugin_happenstance-navigator_happenstance__search-network` with:
 - `query`: the target criteria
 - `includeFriends`: true
 - `includeConnections`: true
@@ -53,7 +53,7 @@ The key data is in the `mutuals` array within each search result.
 
 ### STEP 4: Poll for Results
 
-Call `mcp__happenstance__get-search-results` every 5-10 seconds until `COMPLETED`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-search-results` every 5-10 seconds until `COMPLETED`.
 
 ### STEP 5: Build Connector Index
 
@@ -107,7 +107,7 @@ Would you like to:
 
 ### STEP 7: Optional Research
 
-If the user wants to research a connector or target, call `mcp__happenstance__research-person` and poll for results. Present the full profile.
+If the user wants to research a connector or target, call `mcp__plugin_happenstance-navigator_happenstance__research-person` and poll for results. Present the full profile.
 
 ## Error Handling
 
