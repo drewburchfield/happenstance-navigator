@@ -7,7 +7,7 @@ cat > /dev/null  # Consume stdin
 missing=()
 
 if [[ -z "${HAPPENSTANCE_API_KEY:-}" ]]; then
-  missing+=("HAPPENSTANCE_API_KEY not set (get key at https://happenstance.ai/settings/api)")
+  missing+=("HAPPENSTANCE_API_KEY not set; only the shell fallback needs it (get a key at https://happenstance.ai/settings/api)")
 fi
 
 if ! command -v curl &>/dev/null; then
