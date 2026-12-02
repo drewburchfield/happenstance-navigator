@@ -30,13 +30,13 @@ When the Happenstance MCP server is connected, use MCP tools directly. These are
 
 | Tool | Purpose | Credits |
 |---|---|---|
-| `mcp__happenstance__search-network` | Start a network search | 2 |
-| `mcp__happenstance__get-search-results` | Poll for search results | 0 |
-| `mcp__happenstance__find-more-results` | Get additional search results | 2 |
-| `mcp__happenstance__research-person` | Start a person research | 1 |
-| `mcp__happenstance__get-research-results` | Poll for research results | 0 |
-| `mcp__happenstance__get-groups` | List available groups | 0 |
-| `mcp__happenstance__get-credits` | Check credit balance | 0 |
+| `mcp__plugin_happenstance-navigator_happenstance__search-network` | Start a network search | 2 |
+| `mcp__plugin_happenstance-navigator_happenstance__get-search-results` | Poll for search results | 0 |
+| `mcp__plugin_happenstance-navigator_happenstance__find-more-results` | Get additional search results | 2 |
+| `mcp__plugin_happenstance-navigator_happenstance__research-person` | Start a person research | 1 |
+| `mcp__plugin_happenstance-navigator_happenstance__get-research-results` | Poll for research results | 0 |
+| `mcp__plugin_happenstance-navigator_happenstance__get-groups` | List available groups | 0 |
+| `mcp__plugin_happenstance-navigator_happenstance__get-credits` | Check credit balance | 0 |
 
 See `references/mcp-tools.md` for full parameter details and polling patterns.
 
@@ -92,7 +92,7 @@ If their intent maps to a derivative skill (deep search, warm intro, meeting pre
 
 Before expensive operations, check the user's credit balance:
 
-**MCP:** Call `mcp__happenstance__get-credits` and check `balance_credits` and `has_credits`.
+**MCP:** Call `mcp__plugin_happenstance-navigator_happenstance__get-credits` and check `balance_credits` and `has_credits`.
 
 **Fallback:**
 ```bash
@@ -104,7 +104,7 @@ If `has_credits` is false, inform the user they need to purchase credits at http
 
 ### PHASE 3A: Research a Person
 
-**MCP:** Call `mcp__happenstance__research-person` with the description. Extract the ID, then poll `mcp__happenstance__get-research-results` every 5-10 seconds until status is not `RUNNING`.
+**MCP:** Call `mcp__plugin_happenstance-navigator_happenstance__research-person` with the description. Extract the ID, then poll `mcp__plugin_happenstance-navigator_happenstance__get-research-results` every 5-10 seconds until status is not `RUNNING`.
 
 **Fallback:**
 ```bash
@@ -143,7 +143,7 @@ echo "Research ID: $RESEARCH_ID"
 
 ### PHASE 3B: Search Your Network
 
-**MCP:** Call `mcp__happenstance__search-network` with query, includeFriends, includeConnections, and optional groups array. (See `references/mcp-tools.md` for the full MCP-to-REST parameter mapping.) Poll `mcp__happenstance__get-search-results` until complete.
+**MCP:** Call `mcp__plugin_happenstance-navigator_happenstance__search-network` with query, includeFriends, includeConnections, and optional groups array. (See `references/mcp-tools.md` for the full MCP-to-REST parameter mapping.) Poll `mcp__plugin_happenstance-navigator_happenstance__get-search-results` until complete.
 
 **Fallback:**
 ```bash
@@ -158,7 +158,7 @@ echo "Search ID: $SEARCH_ID"
 - `--connections` - include your direct connections
 - `--groups '["group_id_1"]'` - search specific groups
 
-To list available groups first, call `mcp__happenstance__get-groups` or:
+To list available groups first, call `mcp__plugin_happenstance-navigator_happenstance__get-groups` or:
 ```bash
 ./happenstance-api.sh groups
 ```
@@ -178,7 +178,7 @@ To list available groups first, call `mcp__happenstance__get-groups` or:
 
 **If `has_more` is true,** ask the user if they want additional results:
 
-**MCP:** Call `mcp__happenstance__find-more-results`, then poll `mcp__happenstance__get-search-results` with the returned page_id.
+**MCP:** Call `mcp__plugin_happenstance-navigator_happenstance__find-more-results`, then poll `mcp__plugin_happenstance-navigator_happenstance__get-search-results` with the returned page_id.
 
 **Fallback:**
 ```bash

@@ -33,7 +33,7 @@ Ask for more identifiers if the user only provides a name. The more detail, the 
 
 ### STEP 2: Credit Check
 
-Call `mcp__happenstance__get-credits`.
+Call `mcp__plugin_happenstance-navigator_happenstance__get-credits`.
 
 Present cost:
 ```
@@ -47,7 +47,7 @@ If balance < 3, inform the user. Offer to do research-only (1 credit) if they ha
 
 ### STEP 3: Research the Person
 
-Call `mcp__happenstance__research-person` with the full description.
+Call `mcp__plugin_happenstance-navigator_happenstance__research-person` with the full description.
 
 **Fallback:**
 ```bash
@@ -59,7 +59,7 @@ RESEARCH_ID=$(echo "$RESULT" | jq -r '.id')
 
 ### STEP 4: Search for Mutual Connections
 
-While research is processing, start the mutual connection search. Call `mcp__happenstance__search-network` with:
+While research is processing, start the mutual connection search. Call `mcp__plugin_happenstance-navigator_happenstance__search-network` with:
 - `query`: person's name + company (e.g., "Garry Tan Y Combinator")
 - `includeFriends`: true
 - `includeConnections`: true
@@ -68,7 +68,7 @@ This finds the person in your network and surfaces mutual connections.
 
 ### STEP 5: Poll Both
 
-Poll both `mcp__happenstance__get-research-results` and `mcp__happenstance__get-search-results` every 5-10 seconds until both are complete.
+Poll both `mcp__plugin_happenstance-navigator_happenstance__get-research-results` and `mcp__plugin_happenstance-navigator_happenstance__get-search-results` every 5-10 seconds until both are complete.
 
 ### STEP 6: Compile Briefing
 
